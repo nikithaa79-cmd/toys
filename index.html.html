@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamy Toys - Soft Toys Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff8f5;
+    color: #444;
+}
+
+/* HEADER */
+header {
+    background: #ffb6c9;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #8b3155;
+}
+
+nav a {
+    text-decoration: none;
+    color: #702b48;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.cart {
+    background: white;
+    color: #8b3155;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    background: #ffe5ec;
+    padding: 55px 7%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.hero-text {
+    max-width: 450px;
+}
+
+.hero-text h1 {
+    font-size: 45px;
+    color: #a13e68;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.main-btn {
+    background: #e85d91;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+.hero img {
+    width: 350px;
+    height: 300px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* SEARCH */
+.search-section {
+    text-align: center;
+    padding: 30px;
+}
+
+.search-section input {
+    width: 80%;
+    max-width: 450px;
+    padding: 14px;
+    border: 2px solid #ffb6c9;
+    border-radius: 25px;
+    outline: none;
+}
+
+/* PRODUCTS */
+.products {
+    padding: 40px 7%;
+}
+
+.products h2 {
+    text-align: center;
+    color: #a13e68;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px #eacbd5;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background: #fffafa;
+    border-radius: 13px;
+}
+
+.product-card h3 {
+    color: #8b3155;
+    margin: 15px 0 8px;
+}
+
+.product-card p {
+    color: #777;
+}
+
+.price {
+    color: #e85d91;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+.product-card button {
+    background: #e85d91;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 22px;
+}
+
+.product-card button:hover {
+    background: #a13e68;
+}
+
+/* ABOUT */
+.about {
+    background: #ffe5ec;
+    padding: 45px 10%;
+    text-align: center;
+}
+
+.about h2 {
+    color: #a13e68;
+    margin-bottom: 18px;
+}
+
+.about p {
+    line-height: 1.8;
+}
+
+/* CONTACT */
+.contact {
+    padding: 45px;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #a13e68;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin: 15px;
+    font-size: 17px;
+}
+
+.contact a {
+    color: #d94d82;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-btn {
+    margin-top: 18px;
+    background: #e85d91;
+    color: white;
+    padding: 13px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+/* POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: white;
+    padding: 35px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.popup-content h2 {
+    color: #a13e68;
+    margin-bottom: 15px;
+}
+
+.popup-content p {
+    margin-bottom: 22px;
+}
+
+.yes-btn {
+    background: #e85d91;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 20px;
+    margin: 5px;
+}
+
+.no-btn {
+    background: #ddd;
+    color: #444;
+    padding: 12px 22px;
+    border-radius: 20px;
+    margin: 5px;
+}
+
+/* FOOTER */
+footer {
+    background: #8b3155;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">🧸 Dreamy Toys</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Soft Toys</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="cart">
+        🛒 Cart: <span id="cart-count">0</span>
+    </div>
+
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <h1>Welcome to Dreamy Toys! 🧸</h1>
+
+        <p>
+            Discover our adorable collection of soft toys!
+            From fluffy teddy bears to cute puppies,
+            bunnies and lovely animal toys.
+            Find your perfect cuddly friend!
+        </p>
+
+        <button class="main-btn"
+        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            Shop Now ❤️
+        </button>
+
+    </div>
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbJ_9chZq0oNw_kclLg2eqNJUwWMrjthpl5FuprBLGJQ&s=10" alt="Cute Bunny">
+
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+
+    <input type="text"
+    id="search"
+    placeholder="🔍 Search your favourite toys..."
+    onkeyup="searchToys()">
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+
+    <h2>Our Cute Soft Toys ❤️</h2>
+
+    <div class="product-container">
+
+        <!-- TOY 1 -->
+        <div class="product-card">
+
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTUQsJXDqrOddmNlmS2I_x0SgMCuGVktCQ46cCtKaZ7ttwOPRqIzqLQVqsRy3bVcmQ9i1thMV49tZS0bfYGLFR7WQmKkJ0y">
+
+            <h3>Fluffy Bunny</h3>
+
+            <p>Super soft cream colour bunny.</p>
+
+            <div class="price">₹599</div>
+
+            <button onclick="addToCart('Fluffy Bunny',599)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <!-- TOY 2 -->
+        <div class="product-card">
+
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ4ESa9hphLu2NVUZVJCAZgOJlso1q9cyxtJupD5Zq4MI1RqnMMXAmY00wY7aTuvvCuvNHkQ3x-VloXjCwufuST9xI_KaXXJbZH1kPwznTOc-bwl929C_WqFzOY" alt="Husky Puppy">
+
+            <h3>Husky Puppy</h3>
+
+            <p>Adorable grey and white puppy.</p>
+
+            <div class="price">₹699</div>
+
+            <button onclick="addToCart('Husky Puppy',699)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <!-- TOY 3 -->
+        <div class="product-card">
+
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRUmbOIoXyHFPc7AGNAqBa0eCCxPrvLCXCsot-sDYtMFFg3aGipkHI_Xp1zFWFMi9lS_CslBij27_dMirNCW33Tji1fiZwfv1EaWKYT3Is" alt="Cute Cow">
+
+            <h3>Cute Cow</h3>
+
+            <p>Lovely black and white cow toy.</p>
+
+            <div class="price">₹499</div>
+
+            <button onclick="addToCart('Cute Cow',499)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <!-- TOY 4 -->
+        <div class="product-card">
+
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTiF3yWYyaRMdWXNGbOLSOlkmP1lgHJw4KWUHUyYZrmuHHz2PCfQTtUlmebYEyZdGX7BRFuRKoMcHKydrNULnOaR5ROipaqB7EblMrjIHEO" alt="Sleeping Puppy">
+
+            <h3>Sleeping Puppy</h3>
+
+            <p>Soft and sleepy dog plush toy.</p>
+
+            <div class="price">₹549</div>
+
+            <button onclick="addToCart('Sleeping Puppy',549)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <!-- TOY 5 -->
+        <div class="product-card">
+
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTKb6H_KwSbNSX6mpdDAFX64cy12Bmf2XoUtGEmbi9z5PMY09LwDsQkZj_YQi4vUU9rN3k186JHpKrjV5HIPH8o8b8lImItA72weKFp_stK" alt="Strawberry Bunny">
+
+            <h3>Strawberry Bunny</h3>
+
+            <p>Cute bunny in a pink strawberry cover.</p>
+
+            <div class="price">₹799</div>
+
+            <button onclick="addToCart('Strawberry Bunny',799)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <!-- TOY 6 -->
+        <div class="product-card">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTukwBkKGGWWHPxgZM3FpY1S01CupIh5CVX-d-O9Ad6BA&s=10" alt="Cute Doll">
+
+            <h3>Cute Baby Doll</h3>
+
+            <p>Adorable soft baby doll.</p>
+
+            <div class="price">₹599</div>
+
+            <button onclick="addToCart('Cute Baby Doll',599)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <!-- TOY 7 -->
+        <div class="product-card">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToN5J7qkPq7Ui4LpwnRr4LPV7gVKxnqo-SLbS1ZGrpcA&s=10" alt="Blue Penguin">
+
+            <h3>Blue Penguin</h3>
+
+            <p>Beautiful blue and white penguin.</p>
+
+            <div class="price">₹449</div>
+
+            <button onclick="addToCart('Blue Penguin',449)">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2>About Dreamy Toys 🧸</h2>
+
+    <p>
+        Dreamy Toys is a lovely online soft toy store.
+        We provide cute teddy bears, fluffy puppies,
+        adorable bunnies and beautiful plush toys.
+        Our mission is to spread happiness with every toy!
+    </p>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2>Contact Us ❤️</h2>
+
+    <p>
+        📞 Phone:
+        <a href="tel:7892928791">7892928791</a>
+    </p>
+
+    <p>
+        📧 Email:
+        <a href="mailto:nikitha231@gmail.com">
+        nikitha231@gmail.com</a>
+    </p>
+
+    <button class="contact-btn" onclick="openPopup()">
+        Contact / Buy Now ❤️
+    </button>
+
+</section>
+
+<!-- BUY POPUP -->
+<div class="popup" id="buyPopup">
+
+    <div class="popup-content">
+
+        <h2>🧸 Dreamy Toys</h2>
+
+        <p>Do you wanna buy our cute soft toys?</p>
+
+        <button class="yes-btn" onclick="buyYes()">
+            Yes, I Want to Buy
+        </button>
+
+        <button class="no-btn" onclick="closePopup()">
+            No, Thank You
+        </button>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>🧸 Dreamy Toys</h3>
+
+    <p>Contact: 7892928791</p>
+
+    <p>Email: nikitha231@gmail.com</p>
+
+    <br>
+
+    <p>© 2026 Dreamy Toys. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+// SHOPPING CART
+let cartCount = 0;
+let totalAmount = 0;
+
+function addToCart(name, price) {
+
+    cartCount++;
+
+    totalAmount += price;
+
+    document.getElementById("cart-count").innerText = cartCount;
+
+    alert(
+        name + " added to cart!\n\n" +
+        "Price: ₹" + price +
+        "\nTotal Items: " + cartCount +
+        "\nTotal Amount: ₹" + totalAmount
+    );
+
+}
+
+// SEARCH TOYS
+function searchToys() {
+
+    let input = document.getElementById("search")
+                .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".product-card");
+
+    cards.forEach(function(card) {
+
+        let name = card.querySelector("h3")
+                    .innerText.toLowerCase();
+
+        card.style.display = name.includes(input)
+                             ? "block" : "none";
+
+    });
+
+}
+
+// OPEN POPUP
+function openPopup() {
+
+    document.getElementById("buyPopup").style.display = "flex";
+
+}
+
+// CLOSE POPUP
+function closePopup() {
+
+    document.getElementById("buyPopup").style.display = "none";
+
+}
+
+// YES BUTTON
+function buyYes() {
+
+    let message = "Hello Dreamy Toys! I want to buy your soft toys.";
+
+    let emailLink =
+    "mailto:nikitha231@gmail.com?subject=Soft%20Toy%20Order&body="
+    + encodeURIComponent(message);
+
+    window.location.href = emailLink;
+
+    closePopup();
+
+}
+
+</script>
+
+</body>
+</html>
+
